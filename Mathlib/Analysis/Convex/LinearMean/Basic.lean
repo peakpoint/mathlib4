@@ -332,6 +332,8 @@ end ExtendedLinearMean
 
 namespace LinearMean
 
+-- TODO: use different proof for not just ℝ
+
 variable (M : LinearMean E ℝ) {s : Set ℝ} {f : E → ℝ} {φ : ℝ → ℝ}
 
 theorem mem_convex (hs₁ : IsClosed s) (hs₂ : Convex ℝ s)
@@ -353,7 +355,7 @@ theorem map_mean_le (hs : IsClosed s) (hφ : ConvexOn ℝ s φ) (hφc : Continuo
 
 namespace ConegligiblyInvariant
 
-variable (hM : M.ConegligiblyInvariant) [M.conegligible.NeBot]
+variable {M} (hM : M.ConegligiblyInvariant) [M.conegligible.NeBot]
 
 include hM
 
